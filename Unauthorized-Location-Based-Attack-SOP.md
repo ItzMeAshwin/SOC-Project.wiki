@@ -1,0 +1,2 @@
+- Attack Category: Unauthorized Location-Based Attack, Location-Based Attack
+- Description: An unauthorized location-based attack occurs when access to an organization’s systems is attempted from a geographic location that is not permitted or expected for the user. This may involve the use of stolen credentials or location-masking tools such as VPNs. Monitoring IP addresses and geolocation data is essential for identifying unusual access patterns and preventing unauthorized entry into the system.
