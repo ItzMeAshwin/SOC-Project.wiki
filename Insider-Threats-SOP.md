@@ -1,0 +1,2 @@
+- Attack Category: Insider Threat, Human-Based Attack
+- Description: An insider threat involves a current or former employee, contractor, or business partner who has authorized access to an organization’s systems and intentionally or unintentionally misuses that access to harm the organization’s data, systems, or operations.
