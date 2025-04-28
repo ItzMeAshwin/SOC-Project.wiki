@@ -1,0 +1,2 @@
+- Attack Category: SQL Injection, Code Injection Attack
+- Description: An SQL injection attack occurs when malicious SQL code is inserted into an application’s input fields to manipulate the backend database. This can lead to unauthorized access, data leakage, or modification of sensitive information. Attackers often exploit weak input validation or improperly handled queries. Implementing input sanitization, parameterized queries, and monitoring database activity are essential to detect and prevent SQL injection attempts.
