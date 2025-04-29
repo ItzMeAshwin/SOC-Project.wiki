@@ -4,7 +4,8 @@
 - Triggering Condition:
 This use case is activated when a specific security event (event1) matches the filter "TippingPoint SMS Denial of Service Attacks" and does not match any of the entries in the "All Network Based Suppression Lists" filter. This condition detects potential denial-of-service activity while avoiding false positives from known, suppressed sources.
 
-- Aggregation:
+- Aggregation: 
+
 Time-Based Aggregation is applied by grouping events that match the triggering condition within a 2-minute window, requiring at least one matching event for further analysis or alerting.
 
 Field-based aggregation is implemented across several fields associated with the event. These include both attacker and target attributes, enabling detailed correlation and context-based grouping. The fields used are:
