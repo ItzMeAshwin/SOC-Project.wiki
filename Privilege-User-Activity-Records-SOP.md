@@ -8,7 +8,7 @@ Term | Definition
 Insider Threat | A security risk originating from within the organization, such as current or former employees, contractors, or business partners who have or had legitimate access
 Privileged User | Users with elevated access rights to systems, networks, or data beyond those of standard users
 Human-Based Attack | Security threats that exploit human behavior rather than technical vulnerabilities
-Response Procedures
+
 When privileged user activity is detected:
 
 Verify if the login is expected and authorized for that user at that time
