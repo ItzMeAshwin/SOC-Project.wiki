@@ -1,106 +1,108 @@
-# Unauthorized Location-Based Attack Detection - Standard Operating Procedure
+# Illegal Account Creation Detection Guidelines
 
 ## Overview
 
-This wiki document outlines the standard procedures for detecting unauthorized access attempts from suspicious geographic locations.
+This document outlines the detection criteria and response procedures for unauthorized account creation on Windows systems. These detections help identify potential security breaches, insider threats, or policy violations.
 
-### Attack Category
-Unauthorized Location-Based Attack, Location-Based Attack
+## Key Definitions
 
-### Description
-An unauthorized location-based attack occurs when access to an organization's systems is attempted from a geographic location that is not permitted or expected for the user. This may involve the use of stolen credentials or location-masking tools such as VPNs. 
+| Term | Definition |
+|------|------------|
+| **Illegal Account Creation** | The unauthorized creation of user accounts on systems or networks, often for malicious purposes |
+| **Local Account** | A user account that exists only on a specific computer or device, rather than on a domain |
+| **Domain Account** | A user account that exists on a domain controller and can be used to access resources throughout the domain |
+| **Privileged Account** | An account with elevated permissions that allow it to perform administrative or system-level functions |
 
-Monitoring IP addresses and geolocation data is essential for identifying unusual access patterns and preventing unauthorized entry into the system.
+## Detection Rules
 
-## Detection Mechanisms
+### 1. Local Account Creation Detection
 
-### Use Case 1: Login Attempt Detected from Two Geographic Locations
+**Description:**  
+Detects when a local user account is created on a Windows system outside of normal provisioning processes.
 
-#### Trigger Conditions
-The system identifies suspicious activity when:
-- Successful authentication events occur
-- A valid target username is present
-- The authentication events are not correlation events
-- Valid geographic country information is available for the source
+**Detection Criteria:**
+- A local Windows user account is created
+- The account is not associated with a domain (ValidDomain.Domain Is NULL)
+- Account creation is matched against "Windows User Account Created" filters
 
-#### Alert Threshold
-An alert is triggered when:
-- 2 matching events occur within 10 minutes
-- The events share the same target username
-- The events originate from different countries (unique country codes)
+**Alert Threshold:**
+- Single event within a 2-minute window
 
-#### Purpose
-This detection mechanism identifies potential credential theft or account sharing by alerting when a single user account is used to log in from two different countries within a short timeframe, which would be physically impossible for a legitimate user.
+**Correlation Parameters:**
+- Multiple system identifiers are tracked to correlate related activities
+- Full source, destination, and target details are preserved
 
-#### Rule Location
-```
-/All Rules/Real-time Rules/MSSP/ENC/Use cases/Remote access monitoring/Unauthorized location-based access/Login Attempt Detected from Two Geo Location
-```
+**Implementation Location:**  
+Rule Path: `/All Rules/MSSP/ENC/Use cases/Windows server protection/Illegal account creation/Local Account Created`
 
-### Use Case 2: VPN Access from Suspicious Country
+---
 
-#### Trigger Conditions
-The system identifies suspicious VPN access when:
-- The device product is Cisco ASA
-- The event is not a correlation event
-- The device vendor is CISCO
-- The event involves VPN activity (Device Event Class IDs: 722032, 722034, 722033, or starts with 611, or equals 716001)
-- The source country is not in the "Valid VPN Countries" active list
+### 2. Privileged Account Creation Detection
 
-#### Alert Threshold
-An alert is triggered when:
-- 1 matching event occurs within 1 minute
+**Description:**  
+Identifies when privileged accounts are created on Windows systems, which could indicate unauthorized administrative access attempts.
 
-#### Data Correlation
-The system correlates events based on:
-- Unique attacker geographic country name
-- Identical target username
-- Target geographic country name
-- Target address
-- Customer resource information
+**Detection Criteria:**
+- Windows account creation event occurs (Event IDs 624 or 4720)
+- The new account matches entries in privileged account lists:
+  - "All Default Privileged Accounts" list
+  - "All Privileged User Accounts" list
+- Not a correlation event type
 
-#### Purpose
-This detection mechanism identifies VPN connections originating from countries that are not approved for VPN access, which might indicate credential theft or unauthorized access attempts.
+**Alert Threshold:**
+- Immediate (within 1 second)
 
-#### Rule Location
-```
-/All Rules/Real-time Rules/MSSP/ENC/Use cases/Remote access monitoring/Unauthorized location based access/VPN Access from Suspicious Country
-```
+**Correlation Parameters:**
+- Tracks attacker details, target system information, and account properties
+- Preserves Windows-specific information like group names
+
+**Implementation Location:**  
+Rule Path: `/All Rules/MSSP/ENC/Use cases/Windows server protection/Illegal account creation/Windows Illegal Account Creation`
 
 ## Response Procedures
 
-When unauthorized location-based access is detected:
+### Initial Assessment
 
-### For Multiple Geographic Locations:
+1. **Verify Account Creation Context:**
+   - Was this account created as part of an approved change?
+   - Is the administrator who created the account authorized?
+   - Does the timing align with maintenance windows?
 
-1. Verify the legitimacy of both login attempts
-2. Contact the user to confirm their location and activities
-3. If suspicious, immediately lock the affected account
-4. Check for additional compromised credentials
-5. Investigate other activities from the suspicious source
+2. **Examine Account Properties:**
+   - Check account group memberships
+   - Review permission levels
+   - Examine account restrictions and settings
 
-### For Suspicious VPN Access:
+### Investigation Steps
 
-1. Verify if the access is legitimate (e.g., traveling employee)
-2. Block the VPN connection if unauthorized
-3. Implement additional authentication for the affected user
-4. Review VPN logs for other suspicious connections from the same country
-5. Update the geolocation policy if necessary
+1. **Account Analysis:**
+   - Determine if the account name follows naming conventions
+   - Check if the account has been added to sensitive groups
+   - Review what actions were taken after account creation
 
-## Risk Mitigation Strategies
+2. **System Context Review:**
+   - Look for other suspicious activities on the system
+   - Review recent login attempts
+   - Check for configuration changes
 
-To reduce the risk of unauthorized location-based access:
+### Remediation Actions
 
-1. Implement geo-fencing for critical systems
-2. Deploy location-based access controls for authentication
-3. Require multi-factor authentication for connections from unusual locations
-4. Maintain up-to-date lists of approved countries for VPN access
-5. Conduct regular user awareness training on secure remote access practices
+| Scenario | Action Steps |
+|----------|-------------|
+| **Unauthorized Local Account** | 1. Disable account immediately<br>2. Document findings<br>3. Review local admin activity |
+| **Unauthorized Privileged Account** | 1. Disable account immediately<br>2. Reset admin credentials<br>3. Preserve forensic evidence<br>4. Escalate to security team |
+| **Policy Violation** | 1. Disable account if needed<br>2. Document incident<br>3. Notify management<br>4. Follow up with account creator |
 
-## Compliance Considerations
+## Monitoring and Maintenance
 
-Location-based access monitoring supports compliance with various regulatory frameworks including:
+### Account Lists Management
 
-- PCI DSS (Requirement 10.6 - Review logs and security events)
-- GDPR (Article 32 - Security of processing)
-- ISO 27001 (Access control measures)
+- Regularly update privileged account lists
+- Review and validate detection filters quarterly
+- Synchronize with identity management systems
+
+### False Positive Reduction
+
+- Document legitimate account creation patterns
+- Create exceptions for authorized service accounts
+- Update detection rules after system changes
