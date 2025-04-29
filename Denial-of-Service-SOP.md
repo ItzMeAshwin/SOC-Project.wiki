@@ -8,7 +8,7 @@ This use case is activated when a specific security event (event1) matches the f
 
 &nbsp;&nbsp;&nbsp;&nbsp; <u>__Time-based aggregation__</u> is applied by grouping events that match the triggering condition within a two-minute window, requiring at least one matching event for further analysis or alerting.
 
-&nbsp;&nbsp;&nbsp;&nbsp; **Field-based aggregation** is implemented across several fields associated with the event. These include both attacker and target attributes, enabling detailed correlation and context-based grouping. The fields used are:
+&nbsp;&nbsp;&nbsp;&nbsp; <u>**Field-based aggregation**</u> is implemented across several fields associated with the event. These include both attacker and target attributes, enabling detailed correlation and context-based grouping. The fields used are:
 
 These fields collectively help in identifying recurring patterns or repeated attack behaviors based on the involved source and destination entities.
 
