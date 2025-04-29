@@ -125,5 +125,3 @@ To reduce the risk of unauthorized location-based attacks:
 1. Conduct regular reviews of VPN access logs for geographical anomalies
 
 ***
-
-[[Home]] | [[Security SOPs]] | [[Network Security]]
