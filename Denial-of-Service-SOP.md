@@ -1,7 +1,7 @@
 # Denial of Service Attack Detection - Standard Operating Procedure
 
 ## Overview
-This wiki document outlines the standard procedure for detecting Denial of Service (DoS) attacks on network infrastructure using TippingPoint IPS.
+This document outlines the standard procedure for detecting Denial of Service (DoS) attacks on network infrastructure using TippingPoint IPS.
 
 ## Key Definitions
 
