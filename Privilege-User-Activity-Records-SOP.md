@@ -111,5 +111,3 @@ Monitoring privileged user activity supports compliance with various regulatory 
 * ISO 27001 (Access control and logging requirements)
 
 ***
-
-[[Home]] | [[Security SOPs]] | [[Insider Threat Management]]
