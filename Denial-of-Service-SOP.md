@@ -10,36 +10,6 @@ This use case is activated when a specific security event (event1) matches the f
 
 &nbsp;&nbsp;&nbsp;&nbsp; **Field-based aggregation** is implemented across several fields associated with the event. These include both attacker and target attributes, enabling detailed correlation and context-based grouping. The fields used are:
 
-event1.atkHostName
-
-event1.atkUserName
-
-event1.tgtUserName
-
-event1.Target Zone
-
-event1.Attacker Zone Resource
-
-event1.Attacker Address
-
-event1.Device Custom String5
-
-event1.tgtHostName
-
-event1.Target Port
-
-event1.Target Address
-
-event1.Attacker Host Name
-
-event1.Target Zone Resource
-
-event1.Device Custom String1
-
-event1.Customer Resource
-
-event1.Target Host Name
-
 These fields collectively help in identifying recurring patterns or repeated attack behaviors based on the involved source and destination entities.
 
 
