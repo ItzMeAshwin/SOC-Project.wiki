@@ -1,9 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h1 class="text-2xl font-bold mt-1 text-text-100" level="1">Privileged User Activity Monitoring - Standard Operating Procedure</h1>
-<h2 class="text-xl font-bold text-text-100 mt-1 -mb-0.5" level="2">Overview</h2>
-<p class="whitespace-pre-wrap break-words">This wiki document outlines the standard procedures for monitoring privileged user activities on Windows and Unix systems to detect potential insider threats.</p>
-<h2 class="text-xl font-bold text-text-100 mt-1 -mb-0.5" level="2">Key Definitions</h2>
+<!--StartFragment--><h2 class="text-xl font-bold text-text-100 mt-1 -mb-0.5" level="2">Key Definitions</h2>
 <pre class="font-styrene border-border-100/50 overflow-x-scroll w-full rounded border-[0.5px] shadow-[0_2px_12px_hsl(var(--always-black)/5%)]">
 Term | Definition
 -- | --
