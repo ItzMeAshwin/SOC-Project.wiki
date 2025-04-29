@@ -6,9 +6,9 @@ This use case is activated when a specific security event (event1) matches the f
 
 - Aggregation: 
 
-&nbsp;&nbsp;&nbsp;&nbsp; Time-based aggregation is applied by grouping events that match the triggering condition within a two-minute window, requiring at least one matching event for further analysis or alerting.
+&nbsp;&nbsp;&nbsp;&nbsp; **Time-based aggregation** is applied by grouping events that match the triggering condition within a two-minute window, requiring at least one matching event for further analysis or alerting.
 
-Field-based aggregation is implemented across several fields associated with the event. These include both attacker and target attributes, enabling detailed correlation and context-based grouping. The fields used are:
+**Field-based aggregation** is implemented across several fields associated with the event. These include both attacker and target attributes, enabling detailed correlation and context-based grouping. The fields used are:
 
 event1.atkHostName
 
