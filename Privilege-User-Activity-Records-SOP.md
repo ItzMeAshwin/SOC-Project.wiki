@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><div><div class="grid-cols-1 grid gap-2.5 [&amp;_>_*]:min-w-0 !gap-3.5"><h1 class="text-2xl font-bold mt-1 text-text-100" level="1">Privileged User Activity Monitoring - Standard Operating Procedure</h1>
+<!--StartFragment--><h1 class="text-2xl font-bold mt-1 text-text-100" level="1">Privileged User Activity Monitoring - Standard Operating Procedure</h1>
 <h2 class="text-xl font-bold text-text-100 mt-1 -mb-0.5" level="2">Overview</h2>
 <p class="whitespace-pre-wrap break-words">This wiki document outlines the standard procedures for monitoring privileged user activities on Windows and Unix systems to detect potential insider threats.</p>
 <h2 class="text-xl font-bold text-text-100 mt-1 -mb-0.5" level="2">Key Definitions</h2>
@@ -37,8 +37,6 @@ Human-Based Attack | Security threats that exploit human behavior rather than te
 <li class="whitespace-normal break-words" index="0">PCI DSS (Requirement 10 - Track and monitor access)</li>
 <li class="whitespace-normal break-words" index="1">SOX (Section 404 - Internal controls)</li>
 <li class="whitespace-normal break-words" index="2">HIPAA (Security Rule - Access controls and audit controls)</li>
-<li class="whitespace-normal break-words" index="3">ISO 27001 (Access control and logging requirements)</li>
-</ul>
-<hr></div></div><div class="h-8"></div><!--EndFragment-->
+<li class="whitespace-normal break-words" index="3">ISO 27001 (Access control and logging requirements)</li></ul><!--EndFragment-->
 </body>
 </html>
