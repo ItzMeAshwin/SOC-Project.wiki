@@ -2,7 +2,7 @@
 
 ## Overview
 
-This wiki document outlines the standard procedures for monitoring privileged user activities on Windows and Unix systems to detect potential insider threats.
+This document outlines the standard procedures for monitoring privileged user activities on Windows and Unix systems to detect potential insider threats.
 
 ## Key Definitions
 
