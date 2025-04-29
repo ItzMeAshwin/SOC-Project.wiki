@@ -1,7 +1,7 @@
 # Insider Threat Detection - Standard Operating Procedure
 
 ## Overview
-This wiki document outlines the standard procedures for detecting various types of insider threats through monitoring of network and system activities.
+This document outlines the standard procedures for detecting various types of insider threats through monitoring of network and system activities.
 
 ## Key Definitions
 
