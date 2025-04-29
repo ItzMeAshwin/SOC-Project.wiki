@@ -69,4 +69,3 @@ When a DoS attack is detected:
 
 ---
 
-**Last Updated:** April 29, 2025
