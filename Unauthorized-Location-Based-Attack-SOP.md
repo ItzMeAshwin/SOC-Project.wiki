@@ -11,7 +11,7 @@ An unauthorized location-based attack occurs when access to an organization's sy
 
 ## Use Case Procedures
 
-### Login Attempt Detected from Two Geo Locations
+### 1. Login Attempt Detected from Two Geo Locations
 
 #### Trigger Condition
 ```
@@ -44,7 +44,7 @@ This rule will trigger when at least 2 successful login attempts within 10 minut
 /All Rules/Real-time Rules/MSSP/ENC/Use cases/Remote access monitoring/Unauthorized location-based access/Login Attempt Detected from Two Geo Location
 ```
 
-### VPN Access from Suspicious Country
+###2.  VPN Access from a Suspicious Country
 
 #### Trigger Condition
 ```
